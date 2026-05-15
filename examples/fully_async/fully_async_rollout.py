@@ -85,7 +85,8 @@ class AsyncRolloutWorker:
         self.data_buffer = data_buffer  # Directly save data_buffer reference
         self.concurrency = concurrency
         self.running = True
-        self.output_queue = queue.Queue(maxsize=1000)  # Continuous output queue
+        self.target_inflight_groups = args.rollout_batch_size * args.async_rollout_window_batches
+        self.output_queue = queue.Queue(maxsize=max(1000, self.target_inflight_groups * 2))  # Continuous output queue
         self.worker_thread = None
         self.state = GenerateState(args)
 
@@ -94,8 +95,13 @@ class AsyncRolloutWorker:
         print("Continuous async rollout worker started")
 
         active_tasks = set()
-        max_concurrent_tasks = self.args.rollout_batch_size
+        max_concurrent_tasks = self.target_inflight_groups
         group_id_counter = 0
+        print(
+            "Async rollout target: "
+            f"{max_concurrent_tasks} prompt groups "
+            f"({self.args.async_rollout_window_batches} batches x {self.args.rollout_batch_size})"
+        )
 
         while self.running:
             try:

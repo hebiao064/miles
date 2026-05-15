@@ -151,7 +151,9 @@ populated, the trainer never blocks on generation.
 
 | Knob | Effect |
 |---|---|
-| `--rollout-batch-size` | Worker target in-flight count |
+| `--rollout-batch-size` | Prompt groups consumed by each trainer drain |
+| `--async-rollout-window-batches` | Number of rollout batches to keep in flight; active prompt groups = `rollout_batch_size * async_rollout_window_batches` |
+| `--max-weight-staleness` | Maximum accepted weight-version lag before a completed group is recycled |
 | `--sglang-server-concurrency` | Per-engine concurrency cap |
 | `--num-steps-per-rollout` | Increase to consume more per drain (off-policy) |
 
