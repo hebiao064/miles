@@ -435,6 +435,16 @@ def get_miles_extra_args_provider(add_custom_arguments=None):
                 ),
             )
             parser.add_argument(
+                "--async-rollout-window-batches",
+                type=int,
+                default=1,
+                help=(
+                    "Number of rollout batches the fully async rollout example should keep in flight. "
+                    "The active prompt-group target is rollout_batch_size * async_rollout_window_batches. "
+                    "Only used by examples/fully_async/fully_async_rollout.py."
+                ),
+            )
+            parser.add_argument(
                 "--custom-generate-function-path",
                 type=str,
                 default=None,
